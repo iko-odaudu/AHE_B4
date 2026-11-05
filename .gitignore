@@ -1,0 +1,17 @@
+# Vivado generated files
+*.cache/
+*.hw/
+*.runs/
+*.sim/
+*.ip_user_files/
+*.gen/
+.Xil/
+*.jou
+*.log
+*.str
+*.backup.*
+*.wdb
+webtalk*
+
+# Local Vivado projects (kept on disk, not uploaded)
+lab1/
