@@ -1,0 +1,24 @@
+#-----------------------------------------------------------
+# Vivado v2026.1.1 (64-bit)
+# SW Build 6605303 on Fri Sep 04 12:46:29 BST 2026
+# IP Build 6603865 on Fri Sep 04 05:05:05 MDT 2026
+# SharedData Build 6605217 on Fri Sep 04 02:50:14 MDT 2026
+# Start of session at: Thu Nov  5 14:20:41 2026
+# Process ID         : 19976
+# Current directory  : C:/Users/victo/Documents/AHE_B4/lab1/lab1.runs/impl_1
+# Command line       : vivado.exe -log top.vdi -applog -product Vivado -messageDb vivado.pb -mode batch -source top.tcl -notrace
+# Log file           : C:/Users/victo/Documents/AHE_B4/lab1/lab1.runs/impl_1/top.vdi
+# Journal file       : C:/Users/victo/Documents/AHE_B4/lab1/lab1.runs/impl_1\vivado.jou
+# Running On         : kirito
+# Platform           : Windows 11
+# Operating System   : 26200
+# Processor Detail   : 12th Gen Intel(R) Core(TM) i5-1230U
+# CPU Frequency      : 1690 MHz
+# CPU Physical cores : 10
+# CPU Logical cores  : 12
+# Host memory        : 16858 MB
+# Swap memory        : 8589 MB
+# Total Virtual      : 25448 MB
+# Available Virtual  : 7529 MB
+#-----------------------------------------------------------
+source top.tcl -notrace

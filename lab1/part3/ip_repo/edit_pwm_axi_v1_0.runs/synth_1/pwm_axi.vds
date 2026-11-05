@@ -1,0 +1,266 @@
+INFO: [Common 17-3922] A valid Vivado Design Suite ENTERPRISE license has been detected. Your current license is active and will expire on 04-jan-2027.
+#-----------------------------------------------------------
+# Vivado v2026.1.1 (64-bit)
+# SW Build 6605303 on Fri Sep 04 12:46:29 BST 2026
+# IP Build 6603865 on Fri Sep 04 05:05:05 MDT 2026
+# SharedData Build 6605217 on Fri Sep 04 02:50:14 MDT 2026
+# Start of session at: Thu Nov  5 14:59:11 2026
+# Process ID         : 10464
+# Current directory  : c:/Users/victo/Documents/AHE_B4/lab1/part3/ip_repo/edit_pwm_axi_v1_0.runs/synth_1
+# Command line       : vivado.exe -log pwm_axi.vds -product Vivado -mode batch -messageDb vivado.pb -notrace -source pwm_axi.tcl
+# Log file           : c:/Users/victo/Documents/AHE_B4/lab1/part3/ip_repo/edit_pwm_axi_v1_0.runs/synth_1/pwm_axi.vds
+# Journal file       : c:/Users/victo/Documents/AHE_B4/lab1/part3/ip_repo/edit_pwm_axi_v1_0.runs/synth_1\vivado.jou
+# Running On         : kirito
+# Platform           : Windows 11
+# Operating System   : 26200
+# Processor Detail   : 12th Gen Intel(R) Core(TM) i5-1230U
+# CPU Frequency      : 1690 MHz
+# CPU Physical cores : 10
+# CPU Logical cores  : 12
+# Host memory        : 16858 MB
+# Swap memory        : 8589 MB
+# Total Virtual      : 25448 MB
+# Available Virtual  : 8574 MB
+#-----------------------------------------------------------
+source pwm_axi.tcl -notrace
+create_project: Time (s): cpu = 00:00:17 ; elapsed = 00:00:11 . Memory (MB): peak = 606.672 ; gain = 284.363
+INFO: [IP_Flow 19-234] Refreshing IP repositories
+INFO: [IP_Flow 19-1700] Loaded user IP repository 'c:/Users/victo/Documents/AHE_B4/lab1/part3/ip_repo/pwm_axi_1_0'.
+WARNING: [IP_Flow 19-2207] Repository 'c:/Users/victo/Documents/AHE_B4/lab1/part3/ip_repo/pwm_axi_1_0' already exists; ignoring attempt to add it again.
+INFO: [IP_Flow 19-1700] Loaded user IP repository 'c:/Users/victo/Documents/AHE_B4/lab1/part3/ip_repo/pwm_axi_1_0'.
+INFO: [IP_Flow 19-2313] Loaded Vivado IP repository 'C:/AMDDesignTools/2026.1.1/Vivado/data/ip'.
+Command: synth_design -top pwm_axi -part xc7a100tcsg324-1
+Starting synth_design
+Attempting to get a license for feature 'Synthesis' and/or device 'xc7a100t'
+INFO: [Common 17-349] Got license for feature 'Synthesis' and/or device 'xc7a100t'
+INFO: [Synth 8-7079] Multithreading enabled for synth_design using a maximum of 2 processes.
+INFO: [Synth 8-7078] Launching helper process for spawning children vivado processes
+INFO: [Synth 8-7075] Helper process launched with PID 9504
+---------------------------------------------------------------------------------
+Starting Synthesize : Time (s): cpu = 00:00:08 ; elapsed = 00:00:08 . Memory (MB): peak = 1188.723 ; gain = 569.895
+---------------------------------------------------------------------------------
+INFO: [Synth 8-638] synthesizing module 'pwm_axi' [c:/Users/victo/Documents/AHE_B4/lab1/part3/ip_repo/pwm_axi_1_0/hdl/pwm_axi.vhd:51]
+	Parameter C_S_AXI_DATA_WIDTH bound to: 32 - type: integer 
+	Parameter C_S_AXI_ADDR_WIDTH bound to: 4 - type: integer 
+INFO: [Synth 8-3491] module 'pwm_axi_slave_lite_v1_0_S00_AXI' declared at 'c:/Users/victo/Documents/AHE_B4/lab1/part3/ip_repo/pwm_axi_1_0/hdl/pwm_axi_slave_lite_v1_0_S00_AXI.vhd:5' bound to instance 'pwm_axi_slave_lite_v1_0_S00_AXI_inst' of component 'pwm_axi_slave_lite_v1_0_S00_AXI' [c:/Users/victo/Documents/AHE_B4/lab1/part3/ip_repo/pwm_axi_1_0/hdl/pwm_axi.vhd:90]
+INFO: [Synth 8-638] synthesizing module 'pwm_axi_slave_lite_v1_0_S00_AXI' [c:/Users/victo/Documents/AHE_B4/lab1/part3/ip_repo/pwm_axi_1_0/hdl/pwm_axi_slave_lite_v1_0_S00_AXI.vhd:89]
+	Parameter C_S_AXI_DATA_WIDTH bound to: 32 - type: integer 
+	Parameter C_S_AXI_ADDR_WIDTH bound to: 4 - type: integer 
+INFO: [Synth 8-226] default block is never used [c:/Users/victo/Documents/AHE_B4/lab1/part3/ip_repo/pwm_axi_1_0/hdl/pwm_axi_slave_lite_v1_0_S00_AXI.vhd:221]
+INFO: [Synth 8-638] synthesizing module 'pwm_core' [c:/Users/victo/Documents/AHE_B4/lab1/part3/ip_repo/pwm_axi_1_0/src/pwm_core.vhd:14]
+	Parameter G_WIDTH bound to: 8 - type: integer 
+INFO: [Synth 8-256] done synthesizing module 'pwm_core' (0#1) [c:/Users/victo/Documents/AHE_B4/lab1/part3/ip_repo/pwm_axi_1_0/src/pwm_core.vhd:14]
+INFO: [Synth 8-256] done synthesizing module 'pwm_axi_slave_lite_v1_0_S00_AXI' (0#1) [c:/Users/victo/Documents/AHE_B4/lab1/part3/ip_repo/pwm_axi_1_0/hdl/pwm_axi_slave_lite_v1_0_S00_AXI.vhd:89]
+INFO: [Synth 8-256] done synthesizing module 'pwm_axi' (0#1) [c:/Users/victo/Documents/AHE_B4/lab1/part3/ip_repo/pwm_axi_1_0/hdl/pwm_axi.vhd:51]
+WARNING: [Synth 8-7129] Port S_AXI_AWPROT[2] in module pwm_axi_slave_lite_v1_0_S00_AXI is either unconnected or has no load
+WARNING: [Synth 8-7129] Port S_AXI_AWPROT[1] in module pwm_axi_slave_lite_v1_0_S00_AXI is either unconnected or has no load
+WARNING: [Synth 8-7129] Port S_AXI_AWPROT[0] in module pwm_axi_slave_lite_v1_0_S00_AXI is either unconnected or has no load
+WARNING: [Synth 8-7129] Port S_AXI_ARPROT[2] in module pwm_axi_slave_lite_v1_0_S00_AXI is either unconnected or has no load
+WARNING: [Synth 8-7129] Port S_AXI_ARPROT[1] in module pwm_axi_slave_lite_v1_0_S00_AXI is either unconnected or has no load
+WARNING: [Synth 8-7129] Port S_AXI_ARPROT[0] in module pwm_axi_slave_lite_v1_0_S00_AXI is either unconnected or has no load
+---------------------------------------------------------------------------------
+Finished Synthesize : Time (s): cpu = 00:00:11 ; elapsed = 00:00:11 . Memory (MB): peak = 1310.484 ; gain = 691.656
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Constraint Validation : Time (s): cpu = 00:00:12 ; elapsed = 00:00:12 . Memory (MB): peak = 1310.484 ; gain = 691.656
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Loading Part and Timing Information
+---------------------------------------------------------------------------------
+Loading part: xc7a100tcsg324-1
+---------------------------------------------------------------------------------
+INFO: [Device 21-403] Loading part xc7a100tcsg324-1
+Finished Loading Part and Timing Information : Time (s): cpu = 00:00:12 ; elapsed = 00:00:12 . Memory (MB): peak = 1310.484 ; gain = 691.656
+---------------------------------------------------------------------------------
+INFO: [Synth 8-802] inferred FSM for state register 'state_write_reg' in module 'pwm_axi_slave_lite_v1_0_S00_AXI'
+INFO: [Synth 8-802] inferred FSM for state register 'state_read_reg' in module 'pwm_axi_slave_lite_v1_0_S00_AXI'
+---------------------------------------------------------------------------------------------------
+                   State |                     New Encoding |                Previous Encoding 
+---------------------------------------------------------------------------------------------------
+                    idle |                              001 |                               00
+                   waddr |                              010 |                               10
+                   wdata |                              100 |                               11
+---------------------------------------------------------------------------------------------------
+INFO: [Synth 8-3354] encoded FSM with state register 'state_write_reg' using encoding 'one-hot' in module 'pwm_axi_slave_lite_v1_0_S00_AXI'
+---------------------------------------------------------------------------------------------------
+                   State |                     New Encoding |                Previous Encoding 
+---------------------------------------------------------------------------------------------------
+                    idle |                               00 |                               00
+                   raddr |                               01 |                               10
+                   rdata |                               10 |                               11
+---------------------------------------------------------------------------------------------------
+INFO: [Synth 8-3354] encoded FSM with state register 'state_read_reg' using encoding 'sequential' in module 'pwm_axi_slave_lite_v1_0_S00_AXI'
+---------------------------------------------------------------------------------
+Finished RTL Optimization Phase 2 : Time (s): cpu = 00:00:12 ; elapsed = 00:00:13 . Memory (MB): peak = 1310.484 ; gain = 691.656
+---------------------------------------------------------------------------------
+No constraint files found.
+---------------------------------------------------------------------------------
+Start RTL Component Statistics 
+---------------------------------------------------------------------------------
+Detailed RTL Component Info : 
++---Adders : 
+	   2 Input    8 Bit       Adders := 3     
++---Registers : 
+	               32 Bit    Registers := 4     
+	                8 Bit    Registers := 3     
+	                4 Bit    Registers := 2     
+	                2 Bit    Registers := 1     
+	                1 Bit    Registers := 8     
++---Muxes : 
+	   2 Input   32 Bit        Muxes := 4     
+	   4 Input   32 Bit        Muxes := 5     
+	   3 Input    3 Bit        Muxes := 1     
+	   2 Input    3 Bit        Muxes := 3     
+	   3 Input    2 Bit        Muxes := 1     
+	   2 Input    2 Bit        Muxes := 3     
+	   2 Input    1 Bit        Muxes := 2     
+	   3 Input    1 Bit        Muxes := 12    
+---------------------------------------------------------------------------------
+Finished RTL Component Statistics 
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Part Resource Summary
+---------------------------------------------------------------------------------
+Part Resources:
+DSPs: 240 (col length:80)
+BRAMs: 270 (col length: RAMB18 80 RAMB36 40)
+---------------------------------------------------------------------------------
+Finished Part Resource Summary
+---------------------------------------------------------------------------------
+No constraint files found.
+---------------------------------------------------------------------------------
+Start Cross Boundary and Area Optimization
+---------------------------------------------------------------------------------
+WARNING: [Synth 8-7129] Port s00_axi_awprot[2] in module pwm_axi is either unconnected or has no load
+WARNING: [Synth 8-7129] Port s00_axi_awprot[1] in module pwm_axi is either unconnected or has no load
+WARNING: [Synth 8-7129] Port s00_axi_awprot[0] in module pwm_axi is either unconnected or has no load
+WARNING: [Synth 8-7129] Port s00_axi_arprot[2] in module pwm_axi is either unconnected or has no load
+WARNING: [Synth 8-7129] Port s00_axi_arprot[1] in module pwm_axi is either unconnected or has no load
+WARNING: [Synth 8-7129] Port s00_axi_arprot[0] in module pwm_axi is either unconnected or has no load
+---------------------------------------------------------------------------------
+Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:00:18 ; elapsed = 00:00:20 . Memory (MB): peak = 1540.852 ; gain = 922.023
+---------------------------------------------------------------------------------
+No constraint files found.
+---------------------------------------------------------------------------------
+Start Timing Optimization
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Timing Optimization : Time (s): cpu = 00:00:18 ; elapsed = 00:00:20 . Memory (MB): peak = 1540.852 ; gain = 922.023
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Technology Mapping
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Technology Mapping : Time (s): cpu = 00:00:18 ; elapsed = 00:00:20 . Memory (MB): peak = 1540.852 ; gain = 922.023
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Flattening Before IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Flattening Before IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished IO Insertion : Time (s): cpu = 00:00:24 ; elapsed = 00:00:27 . Memory (MB): peak = 1796.414 ; gain = 1177.586
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Instances
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Instances : Time (s): cpu = 00:00:24 ; elapsed = 00:00:27 . Memory (MB): peak = 1796.414 ; gain = 1177.586
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Rebuilding User Hierarchy
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Rebuilding User Hierarchy : Time (s): cpu = 00:00:24 ; elapsed = 00:00:27 . Memory (MB): peak = 1796.414 ; gain = 1177.586
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Ports
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Ports : Time (s): cpu = 00:00:24 ; elapsed = 00:00:27 . Memory (MB): peak = 1796.414 ; gain = 1177.586
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Handling Custom Attributes
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:24 ; elapsed = 00:00:27 . Memory (MB): peak = 1796.414 ; gain = 1177.586
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Nets
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Nets : Time (s): cpu = 00:00:24 ; elapsed = 00:00:27 . Memory (MB): peak = 1796.414 ; gain = 1177.586
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Writing Synthesis Report
+---------------------------------------------------------------------------------
+
+Report BlackBoxes: 
++-+--------------+----------+
+| |BlackBox name |Instances |
++-+--------------+----------+
++-+--------------+----------+
+
+Report Cell Usage: 
++------+-------+------+
+|      |Cell   |Count |
++------+-------+------+
+|1     |BUFG   |     1|
+|2     |CARRY4 |     3|
+|3     |LUT1   |     2|
+|4     |LUT2   |     5|
+|5     |LUT3   |     3|
+|6     |LUT4   |    26|
+|7     |LUT5   |     3|
+|8     |LUT6   |    59|
+|9     |FDRE   |   152|
+|10    |FDSE   |     1|
+|11    |IBUF   |    47|
+|12    |OBUF   |    44|
++------+-------+------+
+
+Report Instance Areas: 
++------+---------------------------------------+--------------------------------+------+
+|      |Instance                               |Module                          |Cells |
++------+---------------------------------------+--------------------------------+------+
+|1     |top                                    |                                |   346|
+|2     |  pwm_axi_slave_lite_v1_0_S00_AXI_inst |pwm_axi_slave_lite_v1_0_S00_AXI |   254|
+|3     |    u_pwm_b                            |pwm_core                        |     2|
+|4     |    u_pwm_g                            |pwm_core_0                      |     2|
+|5     |    u_pwm_r                            |pwm_core_1                      |    47|
++------+---------------------------------------+--------------------------------+------+
+---------------------------------------------------------------------------------
+Finished Writing Synthesis Report : Time (s): cpu = 00:00:24 ; elapsed = 00:00:27 . Memory (MB): peak = 1796.414 ; gain = 1177.586
+---------------------------------------------------------------------------------
+Synthesis finished with 0 errors, 0 critical warnings and 12 warnings.
+Synthesis Optimization Runtime : Time (s): cpu = 00:00:24 ; elapsed = 00:00:27 . Memory (MB): peak = 1796.414 ; gain = 1177.586
+Synthesis Optimization Complete : Time (s): cpu = 00:00:24 ; elapsed = 00:00:27 . Memory (MB): peak = 1796.434 ; gain = 1177.586
+INFO: [Project 1-571] Translating synthesized netlist
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.002 . Memory (MB): peak = 1810.516 ; gain = 0.000
+INFO: [Netlist 29-17] Analyzing 3 Unisim elements for replacement
+INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
+INFO: [Project 1-570] Preparing netlist for logic optimization
+INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 1925.480 ; gain = 0.000
+INFO: [Project 1-111] Unisim Transformation Summary:
+No Unisim elements were transformed.
+
+Synth Design complete | Checksum: 94b2c4a
+INFO: [Common 17-83] Releasing license: Synthesis
+28 Infos, 13 Warnings, 0 Critical Warnings and 0 Errors encountered.
+synth_design completed successfully
+synth_design: Time (s): cpu = 00:00:27 ; elapsed = 00:00:32 . Memory (MB): peak = 1926.430 ; gain = 1312.520
+Write ShapeDB Complete: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.003 . Memory (MB): peak = 1926.430 ; gain = 0.000
+INFO: [Common 17-1381] The checkpoint 'c:/Users/victo/Documents/AHE_B4/lab1/part3/ip_repo/edit_pwm_axi_v1_0.runs/synth_1/pwm_axi.dcp' has been generated.
+INFO: [Vivado 12-24828] Executing command : report_utilization -file pwm_axi_utilization_synth.rpt -pb pwm_axi_utilization_synth.pb
+INFO: [Common 17-206] Exiting Vivado at Thu Nov  5 14:59:57 2026...

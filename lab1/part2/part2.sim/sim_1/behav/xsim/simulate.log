@@ -1,0 +1,8 @@
+Time resolution is 1 ps
+Note: TEST PASSED
+Time: 185 ns  Iteration: 0  Process: /tb_pwm/line__21  File: C:/Users/victo/Documents/AHE_B4/lab1/part2/part2.srcs/sim_1/imports/lab1/tb_pwm.vhd
+Note: TEST PASSED
+Time: 185 ns  Iteration: 0  Process: /tb_pwm/line__21  File: C:/Users/victo/Documents/AHE_B4/lab1/part2/part2.srcs/sim_1/imports/lab1/tb_pwm.vhd
+Note: TEST PASSED
+Time: 185 ns  Iteration: 0  Process: /tb_pwm/line__21  File: C:/Users/victo/Documents/AHE_B4/lab1/part2/part2.srcs/sim_1/imports/lab1/tb_pwm.vhd
+INFO: xsimkernel Simulation Memory Usage: 28660 KB (Peak: 28660 KB), Simulation CPU Usage: 31921 ms
