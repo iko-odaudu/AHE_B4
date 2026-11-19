@@ -1,0 +1,5 @@
+Lab 02: LUT 1745, FF 1796, BRAM 32, IO 4
+Lab 03: LUT 1740, FF 1960, BRAM 32, IO 55
++164 FF for the 2 AXI GPIOs and the PWM IP (registers, counters)
++51 IO for switches (16), LEDs (16), 7-segment (8+8) and RGB LED (3)
+BRAM the same (same 128 KB memory), LUTs about the same (small logic)
