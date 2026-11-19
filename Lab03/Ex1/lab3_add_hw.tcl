@@ -2,7 +2,7 @@
 # run in tcl console: source {path/to/Lab03/lab3_add_hw.tcl}
 
 set here    [file normalize [file dirname [info script]]]
-set ip_repo [file normalize [file join $here .. Lab01 Ex3]]
+set ip_repo [file normalize [file join $here .. .. Lab01 Ex3]]
 puts "Lab03 script folder : $here"
 puts "pwm_axi IP repo     : $ip_repo"
 
