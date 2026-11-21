@@ -1,0 +1,12 @@
+Bitstream files (Vivado 2025.1, xc7a100t)
+
+full_rm_a.bit           3,825,904 bytes  (3.65 MB)  full: static region + module A
+u_rm_rm_a_partial.bit   1,071,181 bytes  (1.02 MB)  partial: module A
+u_rm_rm_b_partial.bit   1,071,181 bytes  (1.02 MB)  partial: module B
+u_rm_rm_c_partial.bit   1,071,181 bytes  (1.02 MB)  partial: module C
+
+A partial bitstream is about 28 % of the full one.
+All partial bitstreams have the same size because they all configure the same Pblock rectangle (same number of configuration frames), no matter which module is inside.
+
+Timing met in all 3 configurations (WNS about +1.8 ns, WHS about +0.03 ns).
+pr_verify: static region of all configurations is compatible.
