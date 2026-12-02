@@ -1,0 +1,26 @@
+Lab 4 - answers to the questions of Task 4
+
+1. How large is the full bitstream and how large are the partial ones?
+Full bitstream: 3,825,904 bytes (3.65 MB).
+Each partial bitstream: 1,071,181 bytes (1.02 MB), about 28 % of the full one.
+
+2. Why do the three partial bitstreams have the same size?
+A partial bitstream always configures the whole Pblock rectangle, frame by
+frame. All three modules use the same Pblock, so the same number of frames
+is written, no matter how much logic the module really uses.
+
+3. What happened to the terminal output during the swap?
+(to be filled in after the test on the board)
+
+4. Why was the MicroBlaze not affected?
+The MicroBlaze, its memory, the UART and the GPIO are in the static region.
+A partial bitstream only rewrites the frames inside the Pblock, so the static
+region keeps running and is not reset. The program and the counter just
+continue.
+
+5. When would you not use reconfiguration?
+When the design fits into the FPGA anyway, or when all functions are needed
+at the same time. Reconfiguration costs extra effort (Pblock, DFX flow,
+several runs), area (the Pblock is reserved for the biggest module and can
+not be used by static logic) and time (loading a partial bitstream takes
+milliseconds and the module does nothing during that time).

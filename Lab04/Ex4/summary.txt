@@ -1,0 +1,21 @@
+Lab 4 - summary
+
+Static region:
+The part of the design that never changes: MicroBlaze, local memory, UART,
+GPIO, clock and reset. It is implemented once and keeps running while the
+partition is reconfigured.
+
+Reconfigurable partition:
+A reserved rectangle on the chip (Pblock pblock_u_rm, in clock region X1Y2)
+with fixed ports: clk, din (16 bit), dout (16 bit). Only this area is
+changed at runtime.
+
+Reconfigurable modules:
+Different implementations for the same partition with the same ports.
+rm_a = pass-through, rm_b = invert, rm_c = swap bytes. Only one is loaded
+at a time.
+
+Partial bitstreams:
+Contain only the configuration frames of the Pblock (1.02 MB instead of
+3.65 MB for the full bitstream). Loading one swaps the module while the
+static region and the software keep running.
