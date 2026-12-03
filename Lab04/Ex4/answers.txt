@@ -10,7 +10,10 @@ frame. All three modules use the same Pblock, so the same number of frames
 is written, no matter how much logic the module really uses.
 
 3. What happened to the terminal output during the swap?
-(to be filled in after the test on the board)
+The terminal showed two unknown lines during each swap with random out= values. 
+while the partial bitstream is being written, the partition is reconfigured and 
+its outputs are undefined fr a short moment. after that the new module answered correctlz
+and kept counting without a break. so the microblaye and software were not reset.
 
 4. Why was the MicroBlaze not affected?
 The MicroBlaze, its memory, the UART and the GPIO are in the static region.
