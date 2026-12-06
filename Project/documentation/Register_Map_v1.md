@@ -9,7 +9,7 @@ This is the agreement between the hardware (display IP) and the software (consol
 | Item | Value |
 | --- | --- |
 | Bus | AXI4-Lite, 32-bit data, 18-bit address (256 KB window) |
-| Base address | Set by Vivado in the Address Editor (for example 0x44A0_0000). Software uses `DISPLAY_BASE` from `xparameters.h` |
+| Base address | **0x44C0_0000** (set in the Address Editor on 06.12, range 256 KB to 0x44C3_FFFF). Software should use the name from `xparameters.h` (for example `XPAR_B4_DISPLAY_0_BASEADDR`) instead of the number |
 | Picture in memory | 320 x 240 pixels, 1 byte per pixel |
 | Picture on screen | 640 x 480 at 60 Hz, every pixel shown as 2 x 2 |
 | Colour format | RGB332: bits [7:5] red, [4:2] green, [1:0] blue |

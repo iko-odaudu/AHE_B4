@@ -1,18 +1,22 @@
 # Project / hardware
 
-Retro Game Console, Group B4. Base hardware platform for the Nexys A7-100T (Vivado 2025.1).
+Retro Game Console, Group B4. Hardware platform for the Nexys A7-100T (Vivado 2025.1), with our own display IP.
 
 | File | What it is |
 | --- | --- |
-| `console_bd.tcl` | Rebuilds the block design `console` (MicroBlaze, clocks, UART, GPIO, timer, accelerometer SPI) |
-| `console_acl.xdc` | Pins for the onboard accelerometer. All other pins come from the Nexys A7 board files |
-| `console_base.xsa` | Hardware platform with bitstream, for Vitis |
+| `console_bd.tcl` | Rebuilds the block design `console` (MicroBlaze, clocks, UART, GPIO, timer, accelerometer SPI, B4 Display IP) |
+| `console_acl.xdc` | Pins for the onboard accelerometer |
+| `console_vga.xdc` | Pins for the VGA connector |
+| `console_v2.xsa` | Hardware platform with bitstream, for Vitis |
+
+All other pins come from the Nexys A7 board files. Our display IP is in `../ip/display_ip` (shows up in Vivado as **B4 Display IP**).
 
 ## Rebuild the hardware
 1. Vivado 2025.1: create a new RTL project with the board **Nexys A7-100T** (Digilent board files installed).
-2. In the Tcl console: `source <path>/console_bd.tcl`
-3. Sources: right-click `console.bd` > Create HDL Wrapper > Let Vivado manage.
-4. Add `console_acl.xdc` as a constraints file.
-5. Generate Bitstream, then File > Export > Export Hardware (include bitstream).
+2. Settings > IP > Repository > **+** > select the `Project/ip` folder of this repo (Vivado should find 1 IP, B4 Display IP).
+3. In the Tcl console: `source <path>/console_bd.tcl`
+4. Sources: right-click `console.bd` > Create HDL Wrapper > Let Vivado manage.
+5. Add `console_acl.xdc` and `console_vga.xdc` as constraints files.
+6. Generate Bitstream, then File > Export > Export Hardware (include bitstream).
 
-Address map and details: see the project documents (Base_Platform_v1).
+Address map and details: see `../documentation/Base_Platform_v1.md`. Display IP registers: `../documentation/Register_Map_v1.md` (base address 0x44C0_0000).
