@@ -139,6 +139,7 @@ xilinx.com:ip:axi_gpio:2.0\
 xilinx.com:ip:axi_timer:2.0\
 xilinx.com:ip:smartconnect:1.0\
 xilinx.com:ip:axi_quad_spi:3.2\
+hshl.de:user:b4_display:1.0\
 xilinx.com:ip:lmb_v10:3.0\
 xilinx.com:ip:lmb_bram_if_cntlr:4.0\
 xilinx.com:ip:blk_mem_gen:8.4\
@@ -317,6 +318,11 @@ proc create_root_design { parentCell } {
   set_property -dict [ list \
    CONFIG.POLARITY {ACTIVE_LOW} \
  ] $reset
+  set vga_g [ create_bd_port -dir O -from 3 -to 0 vga_g ]
+  set vga_hs [ create_bd_port -dir O vga_hs ]
+  set vga_vs [ create_bd_port -dir O vga_vs ]
+  set vga_r [ create_bd_port -dir O -from 3 -to 0 vga_r ]
+  set vga_b [ create_bd_port -dir O -from 3 -to 0 vga_b ]
 
   # Create instance: microblaze_0, and set properties
   set microblaze_0 [ create_bd_cell -type ip -vlnv xilinx.com:ip:microblaze:11.0 microblaze_0 ]
@@ -384,7 +390,7 @@ proc create_root_design { parentCell } {
   # Create instance: axi_smc, and set properties
   set axi_smc [ create_bd_cell -type ip -vlnv xilinx.com:ip:smartconnect:1.0 axi_smc ]
   set_property -dict [list \
-    CONFIG.NUM_MI {5} \
+    CONFIG.NUM_MI {6} \
     CONFIG.NUM_SI {1} \
   ] $axi_smc
 
@@ -405,6 +411,9 @@ proc create_root_design { parentCell } {
   ] $axi_quad_spi_0
 
 
+  # Create instance: b4_display_0, and set properties
+  set b4_display_0 [ create_bd_cell -type ip -vlnv hshl.de:user:b4_display:1.0 b4_display_0 ]
+
   # Create interface connections
   connect_bd_intf_net -intf_net axi_gpio_0_GPIO [get_bd_intf_ports push_buttons_5bits] [get_bd_intf_pins axi_gpio_0/GPIO]
   connect_bd_intf_net -intf_net axi_gpio_0_GPIO2 [get_bd_intf_ports led_16bits] [get_bd_intf_pins axi_gpio_0/GPIO2]
@@ -415,6 +424,7 @@ proc create_root_design { parentCell } {
   connect_bd_intf_net -intf_net axi_smc_M02_AXI [get_bd_intf_pins axi_smc/M02_AXI] [get_bd_intf_pins axi_uartlite_0/S_AXI]
   connect_bd_intf_net -intf_net axi_smc_M03_AXI [get_bd_intf_pins axi_smc/M03_AXI] [get_bd_intf_pins axi_gpio_1/S_AXI]
   connect_bd_intf_net -intf_net axi_smc_M04_AXI [get_bd_intf_pins axi_smc/M04_AXI] [get_bd_intf_pins axi_quad_spi_0/AXI_LITE]
+  connect_bd_intf_net -intf_net axi_smc_M05_AXI [get_bd_intf_pins axi_smc/M05_AXI] [get_bd_intf_pins b4_display_0/s_axi]
   connect_bd_intf_net -intf_net axi_uartlite_0_UART [get_bd_intf_ports usb_uart] [get_bd_intf_pins axi_uartlite_0/UART]
   connect_bd_intf_net -intf_net microblaze_0_M_AXI_DP [get_bd_intf_pins microblaze_0/M_AXI_DP] [get_bd_intf_pins axi_smc/S00_AXI]
   connect_bd_intf_net -intf_net microblaze_0_debug [get_bd_intf_pins mdm_1/MBDEBUG_0] [get_bd_intf_pins microblaze_0/DEBUG]
@@ -422,6 +432,18 @@ proc create_root_design { parentCell } {
   connect_bd_intf_net -intf_net microblaze_0_ilmb_1 [get_bd_intf_pins microblaze_0/ILMB] [get_bd_intf_pins microblaze_0_local_memory/ILMB]
 
   # Create port connections
+  connect_bd_net -net b4_display_0_vga_b  [get_bd_pins b4_display_0/vga_b] \
+  [get_bd_ports vga_b]
+  connect_bd_net -net b4_display_0_vga_g  [get_bd_pins b4_display_0/vga_g] \
+  [get_bd_ports vga_g]
+  connect_bd_net -net b4_display_0_vga_hs  [get_bd_pins b4_display_0/vga_hs] \
+  [get_bd_ports vga_hs]
+  connect_bd_net -net b4_display_0_vga_r  [get_bd_pins b4_display_0/vga_r] \
+  [get_bd_ports vga_r]
+  connect_bd_net -net b4_display_0_vga_vs  [get_bd_pins b4_display_0/vga_vs] \
+  [get_bd_ports vga_vs]
+  connect_bd_net -net clk_wiz_1_clk_out2  [get_bd_pins clk_wiz_1/clk_out2] \
+  [get_bd_pins b4_display_0/pixel_clk]
   connect_bd_net -net clk_wiz_1_locked  [get_bd_pins clk_wiz_1/locked] \
   [get_bd_pins rst_clk_wiz_1_100M/dcm_locked]
   connect_bd_net -net mdm_1_debug_sys_rst  [get_bd_pins mdm_1/Debug_SYS_Rst] \
@@ -436,7 +458,8 @@ proc create_root_design { parentCell } {
   [get_bd_pins axi_uartlite_0/s_axi_aclk] \
   [get_bd_pins axi_gpio_1/s_axi_aclk] \
   [get_bd_pins axi_quad_spi_0/s_axi_aclk] \
-  [get_bd_pins axi_quad_spi_0/ext_spi_clk]
+  [get_bd_pins axi_quad_spi_0/ext_spi_clk] \
+  [get_bd_pins b4_display_0/s_axi_aclk]
   connect_bd_net -net reset_1  [get_bd_ports reset] \
   [get_bd_pins clk_wiz_1/resetn] \
   [get_bd_pins rst_clk_wiz_1_100M/ext_reset_in]
@@ -450,7 +473,8 @@ proc create_root_design { parentCell } {
   [get_bd_pins axi_timer_0/s_axi_aresetn] \
   [get_bd_pins axi_uartlite_0/s_axi_aresetn] \
   [get_bd_pins axi_gpio_1/s_axi_aresetn] \
-  [get_bd_pins axi_quad_spi_0/s_axi_aresetn]
+  [get_bd_pins axi_quad_spi_0/s_axi_aresetn] \
+  [get_bd_pins b4_display_0/s_axi_aresetn]
   connect_bd_net -net sys_clock_1  [get_bd_ports sys_clock] \
   [get_bd_pins clk_wiz_1/clk_in1]
 
@@ -460,6 +484,7 @@ proc create_root_design { parentCell } {
   assign_bd_address -offset 0x44A00000 -range 0x00010000 -target_address_space [get_bd_addr_spaces microblaze_0/Data] [get_bd_addr_segs axi_quad_spi_0/AXI_LITE/Reg] -force
   assign_bd_address -offset 0x41C00000 -range 0x00010000 -target_address_space [get_bd_addr_spaces microblaze_0/Data] [get_bd_addr_segs axi_timer_0/S_AXI/Reg] -force
   assign_bd_address -offset 0x40600000 -range 0x00010000 -target_address_space [get_bd_addr_spaces microblaze_0/Data] [get_bd_addr_segs axi_uartlite_0/S_AXI/Reg] -force
+  assign_bd_address -offset 0x44C00000 -range 0x00040000 -target_address_space [get_bd_addr_spaces microblaze_0/Data] [get_bd_addr_segs b4_display_0/s_axi/reg0] -force
   assign_bd_address -offset 0x00000000 -range 0x00020000 -target_address_space [get_bd_addr_spaces microblaze_0/Data] [get_bd_addr_segs microblaze_0_local_memory/dlmb_bram_if_cntlr/SLMB/Mem] -force
   assign_bd_address -offset 0x00000000 -range 0x00020000 -target_address_space [get_bd_addr_spaces microblaze_0/Instruction] [get_bd_addr_segs microblaze_0_local_memory/ilmb_bram_if_cntlr/SLMB/Mem] -force
 
