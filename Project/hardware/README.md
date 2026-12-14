@@ -22,4 +22,16 @@ The Pmod ESP32 plugs into Pmod port **JA** (top row).
 5. Add `console_acl.xdc`, `console_vga.xdc` and `console_esp32.xdc` as constraints files.
 6. Generate Bitstream, then File > Export > Export Hardware (include bitstream).
 
-Address map and details: see `../documentation/Base_Platform_v1.md`. Display IP registers: `../documentation/Register_Map_v1.md` (base address 0x44C0_0000).
+## Address map
+| Block | Base address | Range |
+| --- | --- | --- |
+| Local memory (code and data) | 0x0000_0000 | 128 KB |
+| GPIO 0 (buttons, LEDs) | 0x4000_0000 | 64 KB |
+| GPIO 1 (switches) | 0x4001_0000 | 64 KB |
+| UART Lite (PC) | 0x4060_0000 | 64 KB |
+| UART Lite (ESP32) | 0x4061_0000 | 64 KB |
+| Timer | 0x41C0_0000 | 64 KB |
+| Quad SPI (accelerometer) | 0x44A0_0000 | 64 KB |
+| B4 Display IP | 0x44C0_0000 | 256 KB |
+
+In code, use the names from `xparameters.h` instead of typing the numbers.
