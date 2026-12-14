@@ -1,6 +1,6 @@
 -- tb_vga_timing.vhd
 -- Official self-checking testbench for vga_timing (Group B4, display IP).
--- Based on Habib's quick check (tb_vga_timing_check.vhd), extended with:
+-- Based on Iko's quick check (tb_vga_timing_check.vhd), extended with:
 --   * a counter-step check (h/v counters must count 0..799 / 0..524 without jumps)
 --   * a reset in the MIDDLE of a frame (line 200, pixel 300)
 --   * checks that everything is at 0 and the syncs are idle during reset
