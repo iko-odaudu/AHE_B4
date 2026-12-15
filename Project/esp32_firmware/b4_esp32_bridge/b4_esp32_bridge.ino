@@ -10,6 +10,8 @@
 const char *WIFI_NAME = "B4-Console";
 const char *WIFI_PASS = "qwerty12345";
 const uint16_t UDP_PORT = 4210;
+const IPAddress AP_IP(192, 168, 4, 1);   // fixed address of the ESP32, handhelds send here
+const IPAddress AP_MASK(255, 255, 255, 0);
 
 // UART to the board, Pmod J1 top row: pin 2 -> IO16 (we receive), pin 3 <- IO17 (we send)
 const int BOARD_RX_PIN = 16;
@@ -209,6 +211,7 @@ void setup() {
   digitalWrite(LED_PIN, LOW);
 
   WiFi.mode(WIFI_AP);
+  WiFi.softAPConfig(AP_IP, AP_IP, AP_MASK);   // set 192.168.4.1 ourselves, not just rely on the default
   WiFi.softAP(WIFI_NAME, WIFI_PASS);
   udp.begin(UDP_PORT);
 
